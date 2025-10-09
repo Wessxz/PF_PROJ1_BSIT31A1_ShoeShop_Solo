@@ -1,0 +1,55 @@
+@model IEnumerable<ShoeShop.Models.PurchaseOrder>
+@{
+    ViewData["Title"] = "Purchase Orders";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Purchase Order</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Shoe</th>
+            <th>Supplier</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var po in Model)
+        {
+            <tr>
+                <td>@po.Id</td>
+                <td>@po.Shoe?.Name</td>
+                <td>@po.Supplier?.Name</td>
+                <td>@po.Quantity</td>
+                <td>@po.Status</td>
+                <td>@po.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@po.Id" class="btn btn-sm btn-warning">Edit</a>
+                    @if (po.Status != "Completed")
+                    {
+                        <form asp-action="Receive" asp-route-id="@po.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Receive</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-success">Completed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

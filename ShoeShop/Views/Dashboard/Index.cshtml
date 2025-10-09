@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2>Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Total Shoes</h5>
+            <h2>@ViewBag.TotalShoes</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Total Stock</h5>
+            <h2>@ViewBag.TotalStock</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Brands</h5>
+            <h2>@ViewBag.BrandCount</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h5>Suppliers</h5>
+            <h2>@ViewBag.SupplierCount</h2>
+        </div>
+    </div>
+</div>

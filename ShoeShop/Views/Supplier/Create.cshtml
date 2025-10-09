@@ -1,0 +1,36 @@
+﻿@model ShoeShop.Models.Supplier
+
+@{
+    ViewData["Title"] = "Add Supplier";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-3">➕ Add Supplier</h2>
+
+    <form asp-action="Create" method="post" class="card p-4 shadow-sm bg-white">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Supplier Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter supplier name" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ContactNumber" class="form-label">Contact Number</label>
+            <input asp-for="ContactNumber" class="form-control" placeholder="09xx-xxx-xxxx" />
+            <span asp-validation-for="ContactNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label">Address</label>
+            <input asp-for="Address" class="form-control" placeholder="Enter supplier address" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">💾 Save</button>
+        <a asp-action="Index" class="btn btn-secondary">⬅️ Back</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
